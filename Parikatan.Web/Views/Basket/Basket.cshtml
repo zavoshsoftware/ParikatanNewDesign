@@ -35,13 +35,13 @@
                             decimal unit = SiteFormat.FinalAmount(p);
                             int max = p.Stock > 0 ? Math.Min(10, p.Stock) : 10;
                             <article class="ci" data-id="@p.Id" data-unit="@((long)unit)" data-max="@max">
-                                <a class="ci-img" href="/product-detail/@p.Id"><img src="@(string.IsNullOrEmpty(p.ImageUrl) ? fallbackImg : SiteFormat.Img(p.ImageUrl))" alt="@p.Title"></a>
+                                <a class="ci-img" href="/product/@p.Id"><img src="@(string.IsNullOrEmpty(p.ImageUrl) ? fallbackImg : SiteFormat.Img(p.ImageUrl))" alt="@p.Title"></a>
                                 <div class="ci-info">
                                     @if (p.ProductCategory != null)
                                     {
                                         <span class="tag">@p.ProductCategory.Title</span>
                                     }
-                                    <h3><a href="/product-detail/@p.Id">@p.Title</a></h3>
+                                    <h3><a href="/product/@p.Id">@p.Title</a></h3>
                                     <span class="unit">قیمت واحد: @SiteFormat.Price(unit)</span>
                                     @if (!SiteFormat.CanBuy(p))
                                     {
@@ -107,15 +107,15 @@
                 @foreach (var r in suggestions)
                 {
                     <article class="pc">
-                        <div class="img"><a href="/product-detail/@r.Id"><img src="@(string.IsNullOrEmpty(r.ImageUrl) ? fallbackImg : SiteFormat.Img(r.ImageUrl))" alt="@r.Title" loading="lazy"></a></div>
+                        <div class="img"><a href="/product/@r.Id"><img src="@(string.IsNullOrEmpty(r.ImageUrl) ? fallbackImg : SiteFormat.Img(r.ImageUrl))" alt="@r.Title" loading="lazy"></a></div>
                         <div class="body">
                             @if (r.ProductCategory != null) { <span class="tag">@r.ProductCategory.Title</span> }
-                            <h3><a href="/product-detail/@r.Id">@r.Title</a></h3>
+                            <h3><a href="/product/@r.Id">@r.Title</a></h3>
                             <div class="price">@SiteFormat.Price(SiteFormat.FinalAmount(r))</div>
                         </div>
                         <div class="row">
                             <a class="btn sm" href="/Basket" data-cart-add="@r.Id">افزودن به سبد</a>
-                            <a class="btn sec sm" href="/product-detail/@r.Id">جزئیات</a>
+                            <a class="btn sec sm" href="/product/@r.Id">جزئیات</a>
                         </div>
                     </article>
                 }

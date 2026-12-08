@@ -83,7 +83,6 @@ namespace Parikatan.Web.Controllers
             cart.ItemCount = productInCarts.Sum(c => c.Quantity);
 
             ViewBag.Title = "سبد خرید | پریکاتن";
-            ViewBag.Robots = "noindex, follow";
             return View(cart);
         }
 
@@ -643,7 +642,6 @@ namespace Parikatan.Web.Controllers
                 checkOut.TotalValue = total + shipmentAmount;
                 checkOut.ItemCount = productInCarts.Sum(c => c.Quantity);
                 ViewBag.Title = "تکمیل سفارش | پریکاتن";
-                ViewBag.Robots = "noindex, nofollow";
 
 
                 checkOut.Provinces = db.Provinces.OrderBy(current => current.Title).ToList();

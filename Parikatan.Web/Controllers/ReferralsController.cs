@@ -153,7 +153,6 @@ namespace Parikatan.Web.Controllers
             {
                 ViewBag.Title = "کلینیک دکتر آریا شفیعی | معرفی خدمات";
                 ViewBag.Description = "معرفی خدمات کلینیک دکتر آریا شفیعی: بوتاکس، ژل و فیلر، کانتورینگ صورت، اندولیفت، مزوتراپی، لیزر جوانسازی، بلفاروپلاستی و کرایوتراپی.";
-                ViewBag.Robots = "noindex, follow";
                 return View("Clinic");
             }
 

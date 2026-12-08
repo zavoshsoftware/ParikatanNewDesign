@@ -50,7 +50,7 @@
             priceCurrency = "IRR",
             price = ((long)finalAmount * 10).ToString(),
             availability = canBuy ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-            url = "https://parikatan.shop/product-detail/" + p.Id
+            url = Helpers.SiteFormat.CanonicalUrl("product/" + p.Id)
         }
     });
     schemaGraph.Add(new
@@ -58,8 +58,8 @@
         @type = "BreadcrumbList",
         itemListElement = new object[]
         {
-            new { @type = "ListItem", position = 1, name = "خانه", item = "https://parikatan.shop/" },
-            new { @type = "ListItem", position = 2, name = "محصولات", item = "https://parikatan.shop/product" },
+            new { @type = "ListItem", position = 1, name = "خانه", item = Helpers.SiteFormat.CanonicalUrl("") },
+            new { @type = "ListItem", position = 2, name = "محصولات", item = Helpers.SiteFormat.CanonicalUrl("product") },
             new { @type = "ListItem", position = 3, name = p.Title }
         }
     });
@@ -336,7 +336,7 @@
             <div class="pk-pkg">
                 @foreach (var c in Model.PackageProducts)
                 {
-                    <a href="/product-detail/@c.Id"><img src="@(string.IsNullOrEmpty(c.ImageUrl) ? fallbackImg : SiteFormat.Img(c.ImageUrl))" alt=""><b>@c.Title</b></a>
+                    <a href="/product/@c.Id"><img src="@(string.IsNullOrEmpty(c.ImageUrl) ? fallbackImg : SiteFormat.Img(c.ImageUrl))" alt=""><b>@c.Title</b></a>
                 }
             </div>
         </div>
@@ -405,18 +405,18 @@
                 @foreach (var r in Model.RelatedProducts)
                 {
                     <article class="pc">
-                        <div class="img"><a href="/product-detail/@r.Id"><img src="@(string.IsNullOrEmpty(r.ImageUrl) ? fallbackImg : SiteFormat.Img(r.ImageUrl))" alt="@r.Title" loading="lazy"></a></div>
+                        <div class="img"><a href="/product/@r.Id"><img src="@(string.IsNullOrEmpty(r.ImageUrl) ? fallbackImg : SiteFormat.Img(r.ImageUrl))" alt="@r.Title" loading="lazy"></a></div>
                         <div class="body">
                             @if (r.ProductCategory != null) { <span class="tag">@r.ProductCategory.Title</span> }
-                            <h3><a href="/product-detail/@r.Id">@r.Title</a></h3>
+                            <h3><a href="/product/@r.Id">@r.Title</a></h3>
                             <div class="price">@SiteFormat.Price(SiteFormat.FinalAmount(r))</div>
                         </div>
                         <div class="row">
                             @if (SiteFormat.CanBuy(r))
                             {
-                                <a class="btn sm" href="/product-detail/@r.Id" data-add="@r.Id" data-name="@r.Title">افزودن به سبد</a>
+                                <a class="btn sm" href="/product/@r.Id" data-add="@r.Id" data-name="@r.Title">افزودن به سبد</a>
                             }
-                            <a class="btn sec sm" href="/product-detail/@r.Id">جزئیات</a>
+                            <a class="btn sec sm" href="/product/@r.Id">جزئیات</a>
                         </div>
                     </article>
                 }
@@ -435,7 +435,7 @@
                 <button class="rm-close" type="button" data-rm-close aria-label="بستن"><svg class="i"><use href="#x" /></svg></button>
             </div>
             <div class="rm-prod"><img src="@firstImg" alt=""><div><b>@p.Title</b></div></div>
-            <form id="rm-form" novalidate data-url="/product-detail/@p.Id/comment">
+            <form id="rm-form" novalidate data-url="/product/@p.Id/comment">
                 <div class="rm-field">
                     <label for="rm-name">نام</label>
                     <input id="rm-name" type="text" maxlength="100" autocomplete="name" placeholder="مثلاً مریم">

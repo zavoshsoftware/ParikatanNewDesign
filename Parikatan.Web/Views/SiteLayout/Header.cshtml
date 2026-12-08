@@ -19,7 +19,7 @@
                                 @foreach (var p in Model.Products)
                                 {
                                     var img = SiteFormat.Img(p.ImageUrl);
-                                    <a class="mi" href="/product-detail/@p.Id" role="menuitem"
+                                    <a class="mi" href="/product/@p.Id" role="menuitem"
                                        data-id="@p.Id" data-img="@img" data-title="@p.Title"
                                        data-tag="@(p.ProductCategory != null ? p.ProductCategory.Title : "")"
                                        data-price="@SiteFormat.Price(SiteFormat.FinalAmount(p))">
@@ -77,7 +77,7 @@
                         <div class="mp-list">
                             @foreach (var p in Model.Products)
                             {
-                                <a class="mp" href="/product-detail/@p.Id" data-close>
+                                <a class="mp" href="/product/@p.Id" data-close>
                                     <div class="th"><img src="@SiteFormat.Img(p.ImageUrl)" alt="" loading="lazy"></div>
                                     <div><b>@p.Title</b><span>@SiteFormat.PlainText(p.Summery, 60)</span></div>
                                     <svg class="i"><use href="#arrow" /></svg>

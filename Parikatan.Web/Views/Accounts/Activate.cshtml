@@ -2,7 +2,6 @@
 @model ViewModels.ActivateAccountViewModel
 @{
     ViewBag.Title = "تأیید شماره موبایل | پریکاتن";
-    ViewBag.Robots = "noindex, follow";
     Layout = "~/Views/Shared/FrontEnd/_SiteLayout.cshtml";
     string error = TempData["WrongActivationCode"] as string;
     string cell = Model.CellNumber ?? "";

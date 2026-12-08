@@ -197,8 +197,23 @@ namespace Parikatan.Web.Controllers
         private readonly string _baseUrl = WebConfigurationManager.AppSettings["baseUrl"];
 
 
+        // the admin's meta description, or the product summary when it is left empty
+        private static string MetaDescription(Product product)
+        {
+            string text = string.IsNullOrWhiteSpace(product.PageDescription) ? product.Summery : product.PageDescription;
+            return (text ?? string.Empty).Trim();
+        }
+
+        // old address of the product page: permanent redirect, so search results and shared links keep working
         [AllowAnonymous]
         [Route("product-detail/{code:int}")]
+        public ActionResult OldDetails(int code)
+        {
+            return RedirectPermanent("/product/" + code + Request.Url.Query);
+        }
+
+        [AllowAnonymous]
+        [Route("product/{code:int}")]
         public ActionResult Details(int code)
         {
             Product product = db.Products.Include(c => c.ProductCategory)
@@ -248,21 +263,20 @@ namespace Parikatan.Web.Controllers
             //    Sizes = GetProductSizes(childProducts)
             //};
 
-            ViewBag.Canonical = "https://parikatan.shop/product-detail/" + product.Id;
          
             if (!string.IsNullOrEmpty(product.PageTitle))
                 ViewBag.Title = product.PageTitle;
             else
                 ViewBag.Title = product.Title;
 
-            ViewBag.Description = (product.PageDescription ?? product.Summery ?? string.Empty).Trim();
+            ViewBag.Description = MetaDescription(product);
             ViewBag.NavActive = "products";
             return View(result);
         }
 
         [AllowAnonymous]
         [HttpPost]
-        [Route("product-detail/{code:int}/comment")]
+        [Route("product/{code:int}/comment")]
         public ActionResult AddComment(int code, string name, string message)
         {
             name = (name ?? string.Empty).Trim();
@@ -312,7 +326,6 @@ namespace Parikatan.Web.Controllers
 
            
 
-            ViewBag.Canonical = "https://parikatan.shop/product/";
          
           
                 ViewBag.Title ="خرید محصولات پریکاتن";
@@ -361,12 +374,12 @@ namespace Parikatan.Web.Controllers
             //    Sizes = GetProductSizes(childProducts)
             //};
 
-            ViewBag.Canonical = "https://parikatan.shop/product-detail/" + product.Id;
          
             if (!string.IsNullOrEmpty(product.PageTitle))
                 ViewBag.Title = product.PageTitle;
             else
                 ViewBag.Title = product.Title;
+            ViewBag.Description = MetaDescription(product);
             return View(result);
         }
 

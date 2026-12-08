@@ -65,8 +65,8 @@ namespace Helpers
         public bool ShouldSerializeChangeFrequency() { return ChangeFrequency.HasValue; }
 
         [XmlElement("lastmod")]
-        public DateTime? LastModified { get; set; }
-        public bool ShouldSerializeLastModified() { return LastModified.HasValue; }
+        public string LastModified { get; set; }     // yyyy-MM-dd
+        public bool ShouldSerializeLastModified() { return !string.IsNullOrEmpty(LastModified); }
 
         [XmlElement("priority")]
         public double? Priority { get; set; }

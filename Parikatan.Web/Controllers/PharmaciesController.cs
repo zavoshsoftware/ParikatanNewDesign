@@ -24,7 +24,6 @@ namespace Parikatan.Web.Controllers
 
             ViewBag.Title = "داروخانه‌های عرضه‌کننده‌ی پریکاتن";
             ViewBag.Description = "فهرست داروخانه‌ها و فروشگاه‌هایی که محصولات پریکاتن را در شهرهای مختلف عرضه می‌کنند.";
-            ViewBag.Canonical = "https://parikatan.shop/pharmacies";
             ViewBag.NavActive = "pharmacies";
             return View(list);
         }

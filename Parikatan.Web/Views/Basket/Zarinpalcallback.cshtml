@@ -2,7 +2,6 @@
 @model ViewModels.Basket.CallBackViewModel
 @{
     ViewBag.Title = (Model.IsSuccess ? "پرداخت موفق" : "پرداخت ناموفق") + " | پریکاتن";
-    ViewBag.Robots = "noindex, nofollow";
     Layout = "~/Views/Shared/FrontEnd/_SiteLayout.cshtml";
     var fallbackImg = Url.Content("~/Assets/site/cream-closed.png");
     bool quick = Model.IsSuccess && Model.Order != null && Model.Order.Description == "quickBasket";

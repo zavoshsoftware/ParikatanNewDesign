@@ -19,7 +19,7 @@
                 @type = "ListItem",
                 position = i + 1,
                 name = p.Title,
-                url = "https://parikatan.shop/product-detail/" + p.Id
+                url = Helpers.SiteFormat.CanonicalUrl("product/" + p.Id)
             }).ToList()
         }
     };
@@ -100,14 +100,14 @@
                 var img = string.IsNullOrEmpty(p.ImageUrl) ? fallbackImg : SiteFormat.Img(p.ImageUrl);
                 <article class="pc" data-cat="@(p.ProductCategory != null ? CatKey(p.ProductCategory) : "")" data-price="@((long)SiteFormat.FinalAmount(p))" data-rec="@(i + 1)">
                     <div class="img">
-                        <a href="/product-detail/@p.Id"><img src="@img" alt="@p.Title" loading="lazy"></a>
+                        <a href="/product/@p.Id"><img src="@img" alt="@p.Title" loading="lazy"></a>
                     </div>
                     <div class="body">
                         @if (p.ProductCategory != null)
                         {
                             <span class="tag">@p.ProductCategory.Title</span>
                         }
-                        <h3><a href="/product-detail/@p.Id">@p.Title</a></h3>
+                        <h3><a href="/product/@p.Id">@p.Title</a></h3>
                         <p>@SiteFormat.PlainText(p.Summery, 130)</p>
                         <div class="price">
                             @if (p.IsInPromotion && p.DiscountAmount.HasValue)
@@ -123,13 +123,13 @@
                     <div class="row">
                         @if (SiteFormat.CanBuy(p))
                         {
-                            <a class="btn sm" href="/product-detail/@p.Id" data-add="@p.Id" data-name="@p.Title">افزودن به سبد خرید</a>
+                            <a class="btn sm" href="/product/@p.Id" data-add="@p.Id" data-name="@p.Title">افزودن به سبد خرید</a>
                         }
                         else
                         {
                             <span class="btn sm" aria-disabled="true" style="opacity:.5;pointer-events:none">ناموجود</span>
                         }
-                        <a class="btn sec sm" href="/product-detail/@p.Id">جزئیات</a>
+                        <a class="btn sec sm" href="/product/@p.Id">جزئیات</a>
                     </div>
                 </article>
             }

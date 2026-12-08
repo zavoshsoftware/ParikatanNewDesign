@@ -47,10 +47,10 @@
 							<div class="col-lg-4 col-md-4 col-12 ">
 								<div class="single_product">
 									<div class="product_thumb">
-										<a class="primary_img" href="/product-detail/@product.Id"><img src="@System.Configuration.ConfigurationManager.AppSettings["baseUrl"]@product.ImageUrl" alt="@product.Title"></a>
+										<a class="primary_img" href="/product/@product.Id"><img src="@System.Configuration.ConfigurationManager.AppSettings["baseUrl"]@product.ImageUrl" alt="@product.Title"></a>
 										@if (product.SecondImageUrl != null)
 										{
-											<a class="secondary_img" href="/product-detail/@product.Id"><img src="@System.Configuration.ConfigurationManager.AppSettings["baseUrl"]@product.SecondImageUrl" alt="@product.Title"></a>
+											<a class="secondary_img" href="/product/@product.Id"><img src="@System.Configuration.ConfigurationManager.AppSettings["baseUrl"]@product.SecondImageUrl" alt="@product.Title"></a>
 										}
 
 										@if (!product.IsAvailable || product.Stock < 1)
@@ -68,7 +68,7 @@
 									</div>
 
 									<div class="product_content grid_content">
-										<h3><a href="/product-detail/@product.Id">@product.Title</a></h3>
+										<h3><a href="/product/@product.Id">@product.Title</a></h3>
 										@if (product.IsAvailable && product.Stock > 0)
 										{
 											if (product.IsInPromotion)

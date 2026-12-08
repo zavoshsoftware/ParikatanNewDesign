@@ -13,11 +13,8 @@
     <title>@ViewBag.Title</title>
     <meta name="description" content="@ViewBag.Description">
     <link rel="shortcut icon" type="image/x-icon" href="/assets/images/Faveicon.png">
-    @if (!string.IsNullOrEmpty(ViewBag.Canonical as string))
-    {
-        <link rel="canonical" href="@ViewBag.Canonical" />
-    }
-    <meta name="robots" content="@(ViewBag.Robots ?? "index, follow")">
+    <link rel="canonical" href="@Helpers.SiteFormat.CanonicalUrl(Request.Url.AbsolutePath)" />
+    <meta name="robots" content="index, follow">
     <!-- Self-hosted Vazirmatn -->
     <link href="@Helpers.SiteFormat.Asset("~/Assets/site/fonts/fonts.css")" rel="stylesheet">
     <link href="@Helpers.SiteFormat.Asset("~/Assets/site/site.css")" rel="stylesheet">

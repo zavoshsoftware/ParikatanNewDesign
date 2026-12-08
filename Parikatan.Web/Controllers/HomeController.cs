@@ -55,7 +55,6 @@ namespace Parikatan.Web.Controllers
 
             ViewBag.Title = "فروشگاه اینترنتی پریکاتن - خرید کرم پریکاتن اصل";
             ViewBag.Description = "خرید کرم پریکاتن اصل شامل کرم ضد چروک صورت پریکاتن و کرم دور چشم پریکاتن و سرم روشن کننده پریکاتن اصل از فروشگاه اینترنتی رسمی شرکت پریکاتن";
-            ViewBag.Canonical = "https://parikatan.shop/";
             ViewBag.NavActive = "home";
             return View(result);
         }
@@ -131,7 +130,6 @@ namespace Parikatan.Web.Controllers
         {
             ViewBag.Title = "درباره ما | پریکاتن";
             ViewBag.Description = "درباره‌ی شرکت پویا ورزان تجارت سپاهان و برند پریکاتن: تولید محصولات مراقبت از پوست با فرمولاسیون علمی، مواد اولیه‌ی باکیفیت و مطالعات بالینی.";
-            ViewBag.Canonical = "https://parikatan.shop/about";
             ViewBag.NavActive = "about";
             return View();
         }

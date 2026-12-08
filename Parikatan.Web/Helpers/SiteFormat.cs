@@ -10,6 +10,25 @@ namespace Helpers
     {
         private static readonly string BaseUrl = (ConfigurationManager.AppSettings["baseUrl"] ?? string.Empty).TrimEnd('/');
 
+        private static readonly string CanonicalBase =
+            (ConfigurationManager.AppSettings["canonicalBaseUrl"] ?? "https://parikatan.com").TrimEnd('/');
+
+        /// <summary>
+        /// Public url of a page on the main domain: no query string, lower case, no trailing slash.
+        /// Used for the canonical tag, structured data and sitemap.xml so all three always agree.
+        /// </summary>
+        public static string CanonicalUrl(string path)
+        {
+            path = Uri.UnescapeDataString(path ?? string.Empty).Trim('/').ToLowerInvariant();
+            if (path == "home" || path == "home/index")
+                path = string.Empty;
+
+            var segments = path.Split('/');
+            for (int i = 0; i < segments.Length; i++)
+                segments[i] = Uri.EscapeDataString(segments[i]);
+            return CanonicalBase + "/" + string.Join("/", segments);
+        }
+
         /// <summary>Web.config switch "OnlineSalesEnabled" (default true when missing).</summary>
         public static bool OnlineSalesEnabled
         {

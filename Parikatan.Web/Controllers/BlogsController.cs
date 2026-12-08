@@ -193,7 +193,6 @@ namespace Parikatan.Web.Controllers
 
             ViewBag.Title = "مجله پریکاتن | راهنمای مراقبت از پوست";
             ViewBag.Description = "مقاله‌های مجله پریکاتن: راهنمای مراقبت از پوست، شناخت مواد مؤثر و انتخاب درست محصول.";
-            ViewBag.Canonical = "https://parikatan.shop/blog";
             ViewBag.NavActive = "blog";
             return View(blogList);
         }
@@ -229,7 +228,6 @@ namespace Parikatan.Web.Controllers
 
             ViewBag.Title = blogGroup.Title + " | مجله پریکاتن";
             ViewBag.Description = blogGroup.Summery;
-            ViewBag.Canonical = "https://parikatan.shop/blog/" + blogGroup.UrlParam;
             ViewBag.NavActive = "blog";
             return View("List", blogList);
         }
@@ -276,7 +274,6 @@ namespace Parikatan.Web.Controllers
                 ViewBag.Title = blog.PageTitle;
 
             ViewBag.Description = !string.IsNullOrEmpty(blog.MetaDescription) ? blog.MetaDescription : blog.Summery;
-            ViewBag.Canonical = "https://parikatan.shop/blog/post/" + blog.UrlParam;
             ViewBag.NavActive = "blog";
 
             return View(detail);

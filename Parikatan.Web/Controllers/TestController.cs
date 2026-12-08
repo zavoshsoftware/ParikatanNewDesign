@@ -47,7 +47,7 @@ namespace Parikatan.Web.Controllers
                     title = product.Title,
                     price = (int)(product.Amount),
                     is_available = product.IsAvailable,
-                    url = "https://parikatan.shop/product-detail/"+product.Id
+                    url = "https://parikatan.shop/product/"+product.Id
                 });
 
             }

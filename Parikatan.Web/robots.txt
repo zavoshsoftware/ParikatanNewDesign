@@ -1,0 +1,7 @@
+user-agent: *
+Disallow: /login/
+Disallow: /login
+Disallow: /basket
+Disallow: /panellogin/
+Disallow: /search/
+Sitemap: https://parikatan.com/sitemap.xml

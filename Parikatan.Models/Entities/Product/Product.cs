@@ -32,6 +32,7 @@ namespace Models.Entities
         public string Title { get; set; }
 
 
+        [Display(Name = "تگ Title")]
         [StringLength(500, ErrorMessage = "طول {0} نباید بیشتر از {1} باشد")]
         public string PageTitle { get; set; }
 

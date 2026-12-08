@@ -841,6 +841,7 @@
     <Content Include="fonts\glyphicons-halflings-regular.svg" />
     <Content Include="Global.asax" />
     <Content Include="index.html" />
+    <Content Include="robots.txt" />
     <Content Include="plugins\scripts\ajax-config.js" />
     <Content Include="plugins\scripts\toast-config.js" />
     <Content Include="Scripts\AdminJS\app.v2.js" />
