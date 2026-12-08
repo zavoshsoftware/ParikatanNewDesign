@@ -6,6 +6,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    @if (!Helpers.SiteFormat.OnlineSalesEnabled)
+    {
+        <meta name="pk-sales-off" content="@Helpers.SiteFormat.OnlineSalesDisabledUrl">
+    }
     <title>@ViewBag.Title</title>
     <meta name="description" content="@ViewBag.Description">
     <link rel="shortcut icon" type="image/x-icon" href="/assets/images/Faveicon.png">

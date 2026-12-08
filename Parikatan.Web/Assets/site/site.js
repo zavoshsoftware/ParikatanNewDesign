@@ -26,7 +26,10 @@ window.PK = (() => {
     headers: { 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8', 'X-Requested-With': 'XMLHttpRequest' },
     body: new URLSearchParams(data).toString()
   }).then(r => r.json());
+  // online sales switched off in Web.config: "add to cart" goes to the given page instead
+  const salesOff = () => { const m = document.querySelector('meta[name="pk-sales-off"]'); return m ? m.content : ''; };
   const add = (id, qty = 1, name = '') => {
+    const off = salesOff(); if (off) { location.href = off; return Promise.resolve(); }
     const next = Math.min(10, (readCart()[id] || 0) + qty);
     return post('/Basket/AddToCart', { code: id, qty: next }).then(res => {
       if (res === 'true') { badge(true); toast(name ? `«${name}» به سبد خرید اضافه شد` : 'محصول به سبد خرید اضافه شد'); }

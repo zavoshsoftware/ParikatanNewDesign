@@ -25,6 +25,8 @@ namespace Parikatan.Web.Controllers
         [HttpPost]
         public ActionResult AddToCart(string code, string qty)
         {
+            if (!SiteFormat.OnlineSalesEnabled)
+                return Json("disabled", JsonRequestBehavior.AllowGet);
 
             int Id = Convert.ToInt32(code);
 

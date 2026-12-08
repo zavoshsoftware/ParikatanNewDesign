@@ -62,6 +62,7 @@
   if (sgrid) sgrid.addEventListener('click', e => {
     const b = e.target.closest('[data-cart-add]'); if (!b) return;
     e.preventDefault();
+    const off = document.querySelector('meta[name="pk-sales-off"]'); if (off) { location.href = off.content; return; }
     post('/Basket/AddToCart', { code: b.dataset.cartAdd, qty: 1 }).then(res => { if (res === 'true') location.reload(); else PK && PK.toast('این محصول در حال حاضر موجود نیست.', false, false); });
   });
 

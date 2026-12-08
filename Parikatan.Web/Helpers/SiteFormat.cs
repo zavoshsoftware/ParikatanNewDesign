@@ -10,6 +10,26 @@ namespace Helpers
     {
         private static readonly string BaseUrl = (ConfigurationManager.AppSettings["baseUrl"] ?? string.Empty).TrimEnd('/');
 
+        /// <summary>Web.config switch "OnlineSalesEnabled" (default true when missing).</summary>
+        public static bool OnlineSalesEnabled
+        {
+            get
+            {
+                bool on;
+                return !bool.TryParse(ConfigurationManager.AppSettings["OnlineSalesEnabled"], out on) || on;
+            }
+        }
+
+        /// <summary>Where "add to cart" sends visitors while online sales are switched off.</summary>
+        public static string OnlineSalesDisabledUrl
+        {
+            get
+            {
+                string url = ConfigurationManager.AppSettings["OnlineSalesDisabledUrl"];
+                return string.IsNullOrWhiteSpace(url) ? "https://parikatan.shop/product" : url.Trim();
+            }
+        }
+
         /// <summary>Versioned url for a static file (cache-busts on change): ~/Assets/site/site.css -> /Assets/site/site.css?v=ticks</summary>
         public static string Asset(string virtualPath)
         {
