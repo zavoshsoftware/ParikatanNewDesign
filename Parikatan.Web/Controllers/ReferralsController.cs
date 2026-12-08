@@ -146,7 +146,15 @@ namespace Parikatan.Web.Controllers
             if (path.StartsWith("/Referral/", StringComparison.OrdinalIgnoreCase))
             {
                 Session["Referrer"] = path;
-                return Redirect("/");
+            }
+
+            // referral #1 has its own landing page; the visit is still recorded above for order attribution
+            if (link == "1")
+            {
+                ViewBag.Title = "کلینیک دکتر آریا شفیعی | معرفی خدمات";
+                ViewBag.Description = "معرفی خدمات کلینیک دکتر آریا شفیعی: بوتاکس، ژل و فیلر، کانتورینگ صورت، اندولیفت، مزوتراپی، لیزر جوانسازی، بلفاروپلاستی و کرایوتراپی.";
+                ViewBag.Robots = "noindex, follow";
+                return View("Clinic");
             }
 
             return Redirect("/");

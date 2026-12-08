@@ -1,0 +1,130 @@
+﻿@using Helpers
+@{
+    Layout = "~/Views/Shared/FrontEnd/_SiteLayout.cshtml";
+
+    var groups = new[]
+    {
+        new { Key = "inject", Title = "تزریقی" },
+        new { Key = "device", Title = "لیزر و دستگاهی" },
+        new { Key = "regen", Title = "جوانسازی و ترمیم" },
+        new { Key = "form", Title = "فرم‌دهی و جراحی" }
+    };
+
+    var services = new[]
+    {
+        new { Group = "inject", Icon = "sparkle", Title = "بوتاکس", En = "Botox",
+              Text = "تزریق بوتاکس با هدف کاهش خطوط حرکتی و چین‌وچروک‌های پیشانی، اخم و اطراف چشم، با حفظ حالت طبیعی چهره و متناسب با آناتومی صورت انجام می‌شود." },
+        new { Group = "inject", Icon = "drop", Title = "ژل و فیلر", En = "Filler",
+              Text = "تزریق تخصصی فیلر برای حجم‌دهی، اصلاح فرم و کانتورینگ صورت، بهبود تناسب اجزای چهره و بازگرداندن حجم ازدست‌رفته، با رویکردی طبیعی و متناسب با ویژگی‌های هر فرد." },
+        new { Group = "form", Icon = "heart", Title = "کانتورینگ صورت", En = "Face Contouring",
+              Text = "فرم‌دهی و بهبود تناسب اجزای صورت با استفاده از تکنیک‌های تخصصی و روش‌های غیرجراحی، با هدف ایجاد خطوط متعادل‌تر در نواحی گونه، چانه و زاویه فک." },
+        new { Group = "device", Icon = "atom", Title = "اندولیفت", En = "Endolift",
+              Text = "روشی کم‌تهاجمی مبتنی بر لیزر فیبر نوری برای کمک به سفت‌شدن پوست، تحریک کلاژن‌سازی و بهبود افتادگی‌های خفیف تا متوسط صورت و گردن؛ انتخاب روش بر اساس شرایط هر فرد انجام می‌شود." },
+        new { Group = "inject", Icon = "leaf", Title = "کربوکسی‌تراپی", En = "Carboxytherapy",
+              Text = "درمان مبتنی بر تزریق کنترل‌شده دی‌اکسیدکربن پزشکی به بافت، با هدف بهبود برخی مشکلات پوستی و کمک به بهبود ظاهر تیرگی زیر چشم، سلولیت و کیفیت پوست در موارد منتخب." },
+        new { Group = "inject", Icon = "flask", Title = "مزوتراپی", En = "Mesotherapy",
+              Text = "تزریق مواد تخصصی متناسب با نیاز پوست یا مو برای کمک به بهبود کیفیت پوست، آبرسانی و رسیدگی به برخی انواع ریزش مو؛ نوع ترکیبات و تعداد جلسات بر اساس ارزیابی تخصصی تعیین می‌شود." },
+        new { Group = "device", Icon = "sparkle", Title = "لیزر جوانسازی نسل جدید", En = "Laser Rejuvenation",
+              Text = "استفاده از فناوری‌های پیشرفته لیزر برای بهبود بافت و قوام پوست، کاهش خطوط ظریف، لک‌ها و ناهمواری‌های پوستی و کمک به تحریک کلاژن‌سازی، متناسب با نوع پوست و هدف درمانی." },
+        new { Group = "regen", Icon = "drop", Title = "جوانسازهای نسل جدید", En = "Skin Boosters",
+              Text = "استفاده از روش‌ها و ترکیبات نوین جوانسازی برای بهبود آبرسانی، کیفیت، شادابی و انعطاف‌پذیری پوست و تحریک فرایندهای ترمیمی، با انتخاب پروتکل اختصاصی برای هر فرد." },
+        new { Group = "regen", Icon = "atom", Title = "سلول‌درمانی از خون و G-Cell", En = "G-Cell Therapy",
+              Text = "استفاده از فرآورده‌های اتولوگ تهیه‌شده از خون خود فرد و روش‌های تخصصی مبتنی بر G-Cell، با هدف حمایت از فرایندهای ترمیمی و بهبود کیفیت پوست و مو. نوع فرآورده و کاربرد آن با توجه به روش آماده‌سازی و شرایط فرد تعیین می‌شود." },
+        new { Group = "form", Icon = "badge", Title = "بلفاروپلاستی", En = "Blepharoplasty",
+              Text = "جراحی زیبایی پلک با هدف اصلاح پوست و چربی اضافه پلک‌های بالا یا پایین و بهبود ظاهر خسته چشم‌ها. انجام این روش پس از ارزیابی دقیق وضعیت پلک و بررسی شرایط عملکردی چشم صورت می‌گیرد." },
+        new { Group = "device", Icon = "shield", Title = "کرایوتراپی (سرمادرمانی)", En = "Cryotherapy",
+              Text = "استفاده از سرما یا نیتروژن مایع برای درمان ضایعات پوستی مشخص، از جمله برخی زگیل‌ها و ضایعات خوش‌خیم منتخب، پس از تشخیص دقیق متخصص پوست." }
+    };
+}
+@section head
+{
+    <link href="@SiteFormat.Asset("~/Assets/site/clinic.css")" rel="stylesheet">
+}
+<div class="clinic">
+
+<div class="wrap">
+  <nav class="crumbs" aria-label="مسیر صفحه">
+    <a href="/">خانه</a><span>/</span><b>کلینیک دکتر آریا شفیعی</b>
+  </nav>
+</div>
+
+<!-- ============ HERO ============ -->
+<section class="cl-hero-w">
+  <div class="wrap">
+    <div class="cl-hero">
+      <div class="cl-intro">
+        <div class="k on-dark">معرفی خدمات</div>
+        <h1>کلینیک دکتر آریا شفیعی</h1>
+        <p>خدمات تخصصی پوست، مو و زیبایی؛ از تزریق و لیزر تا جوانسازی و جراحی پلک. انتخاب روش درمان بر اساس ارزیابی تخصصی و شرایط هر فرد انجام می‌شود.</p>
+        <a class="btn white" href="#services">مشاهده خدمات <svg class="i"><use href="#chev" /></svg></a>
+      </div>
+      <nav class="cl-index" aria-label="فهرست خدمات">
+        <b>@SiteFormat.Digits(services.Length) خدمت</b>
+        <ol>
+          @for (int i = 0; i < services.Length; i++)
+          {
+              <li><a href="#service-@(i + 1)" data-jump><span>@SiteFormat.Digits(i + 1)</span>@services[i].Title</a></li>
+          }
+        </ol>
+      </nav>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SERVICES ============ -->
+<section class="s cl-services" id="services">
+  <div class="wrap">
+    <div class="cl-head">
+      <div>
+        <div class="k">خدمات کلینیک</div>
+        <h2>آشنایی با خدمات</h2>
+      </div>
+      <div class="cl-filter" role="group" aria-label="دسته‌بندی خدمات">
+        <button type="button" data-filter="all" aria-pressed="true">همه</button>
+        @foreach (var g in groups)
+        {
+            <button type="button" data-filter="@g.Key" aria-pressed="false">@g.Title</button>
+        }
+      </div>
+    </div>
+
+    <div class="cl-grid">
+      @for (int i = 0; i < services.Length; i++)
+      {
+          var s = services[i];
+          <article class="cl-card" id="service-@(i + 1)" data-group="@s.Group">
+            <div class="cl-top">
+              <span class="ic"><svg class="i"><use href="#@s.Icon" /></svg></span>
+              <span class="num" aria-hidden="true">@SiteFormat.Digits((i + 1).ToString("00"))</span>
+            </div>
+            <h3>@s.Title</h3>
+            <span class="en" lang="en" dir="ltr">@s.En</span>
+            <p>@s.Text</p>
+          </article>
+      }
+    </div>
+
+    @*<p class="cl-note">
+      <svg class="i"><use href="#shield" /></svg>
+      <span>مطالب این صفحه صرفاً برای آشنایی با خدمات است و جایگزین معاینه و تشخیص پزشک نیست. مناسب بودن هر روش و نتیجه‌ی آن به شرایط هر فرد بستگی دارد.</span>
+    </p>*@
+  </div>
+</section>
+
+</div>
+@section scripts
+{
+    <script>
+        (() => {
+            const buttons = [...document.querySelectorAll('.cl-filter button')];
+            const cards = [...document.querySelectorAll('.cl-card')];
+            const apply = key => {
+                buttons.forEach(b => b.setAttribute('aria-pressed', b.dataset.filter === key));
+                cards.forEach(c => c.hidden = key !== 'all' && c.dataset.group !== key);
+            };
+            buttons.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
+            // jumping from the index must work even while a filter hides the target card
+            document.querySelectorAll('[data-jump]').forEach(a => a.addEventListener('click', () => apply('all')));
+        })();
+    </script>
+}

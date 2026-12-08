@@ -1445,6 +1445,7 @@
     <Content Include="Views\Pharmacies\_Form.cshtml" />
     <Content Include="Assets\site\contact.css" />
     <Content Include="Assets\site\about.css" />
+    <Content Include="Assets\site\clinic.css" />
     <Content Include="Assets\site\blog.css" />
     <Content Include="Assets\site\checkout.css" />
     <Content Include="Assets\site\auth.css" />
@@ -1562,6 +1563,7 @@
     <Content Include="Views\Costs\Edit.cshtml" />
     <Content Include="Views\Costs\Index.cshtml" />
     <Content Include="Views\Home\Main.cshtml" />
+    <Content Include="Views\Referrals\Clinic.cshtml" />
     <Content Include="Views\Referrals\Create.cshtml" />
     <Content Include="Views\Referrals\Delete.cshtml" />
     <Content Include="Views\Referrals\Details.cshtml" />
