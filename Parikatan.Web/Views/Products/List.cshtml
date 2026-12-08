@@ -27,7 +27,7 @@
 @section head
 {
     <link href="@Helpers.SiteFormat.Asset("~/Assets/site/list.css")" rel="stylesheet">
-    <script type="application/ld+json">@Html.Raw(Json.Encode(schema))</script>
+    <script type="application/ld+json">@Html.Raw(Helpers.SiteFormat.JsonLd(schema))</script>
 }
 
 <div class="wrap">

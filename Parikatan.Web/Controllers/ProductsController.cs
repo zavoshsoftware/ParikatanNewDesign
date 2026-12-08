@@ -201,6 +201,10 @@ namespace Parikatan.Web.Controllers
         private static string MetaDescription(Product product)
         {
             string text = string.IsNullOrWhiteSpace(product.PageDescription) ? product.Summery : product.PageDescription;
+            if (string.IsNullOrWhiteSpace(text))
+                text = Helpers.SiteFormat.PlainText(product.Body, 160);
+            if (string.IsNullOrWhiteSpace(text))
+                text = product.Title;
             return (text ?? string.Empty).Trim();
         }
 

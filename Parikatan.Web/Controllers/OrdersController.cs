@@ -214,7 +214,7 @@ namespace Parikatan.Web.Controllers
 
 
 
-        [AllowAnonymous]
+        [Authorize(Roles = "SuperAdmin,UltraSuperAdmin")]
         public ActionResult ChangeOrderStatus(string code, string statusId)
         {
 
@@ -263,7 +263,7 @@ namespace Parikatan.Web.Controllers
             return Json("true", JsonRequestBehavior.AllowGet);
         }
 
-        public void UpdateInventory(long productId, int orderDetailQty, long orderId, string orderFullName, string orderDate)
+        private void UpdateInventory(long productId, int orderDetailQty, long orderId, string orderFullName, string orderDate)
         {
             var inventory = db.Inventories.FirstOrDefault(c => c.ProductId == productId);
             if (inventory != null)
@@ -288,7 +288,7 @@ namespace Parikatan.Web.Controllers
             }
         }
 
-        public void ChangeStockAfterCansele(Order order, Guid newstatusId)
+        private void ChangeStockAfterCansele(Order order, Guid newstatusId)
         {
             if (newstatusId == new Guid("99c42ad7-ae29-46c5-bae2-00d2da31ddcd"))
             {
@@ -396,7 +396,7 @@ namespace Parikatan.Web.Controllers
             return source ?? Guid.Empty;
         }
 
-        [AllowAnonymous]
+        [Authorize(Roles = "SuperAdmin,UltraSuperAdmin")]
         public ActionResult SubmitOrderDesc(string code, string desc)
         {
 
@@ -430,18 +430,31 @@ namespace Parikatan.Web.Controllers
         //}
 
 
+        [Authorize(Roles = "SuperAdmin,UltraSuperAdmin")]
         public async Task<ActionResult> GetUserOrder(long id)
         {
             var userOrders = await db.Orders.Where(x => x.UserId == id).ToListAsync();
             return View(userOrders);
         }
 
-        [AllowAnonymous]
+        // invoices carry the customer's name, phone and address: shop admins, or the customer who placed the order.
+        // Anyone else gets "not found", so order numbers cannot be probed.
+        private bool CanViewInvoice(Order order)
+        {
+            if (User.IsInRole(SecurityRole.SuperAdmin) || User.IsInRole(SecurityRole.UltraSuperAdmin))
+                return true;
+
+            long userId;   // both sign-in paths put the user id in the name claim
+            return User.IsInRole(SecurityRole.Customer) &&
+                   long.TryParse(User.Identity.Name, out userId) && order.UserId == userId;
+        }
+
+        [Authorize]
         [Route("co/{id:long}")]
         public ActionResult CustomerOrderRedirect(long id, string factorType)
         {
             Order order = db.Orders.Find(id);
-            if (order != null)
+            if (order != null && CanViewInvoice(order))
             {
                 if (factorType == "co")
                     return RedirectToAction("CustomerOrder",
@@ -455,13 +468,13 @@ namespace Parikatan.Web.Controllers
 
         }
 
-        [AllowAnonymous]
+        [Authorize]
         [Route("co/{idThreeDigit}/{code:int}")]
         public ActionResult CustomerOrder(int code, string idThreeDigit)
         {
 
             Order order = db.Orders.Include(c => c.City).Include(c => c.User).FirstOrDefault(c => c.Id == code);
-            if (order == null)
+            if (order == null || !CanViewInvoice(order))
             {
                 return HttpNotFound();
             }
@@ -496,13 +509,13 @@ namespace Parikatan.Web.Controllers
         }
 
 
-        [AllowAnonymous]
+        [Authorize]
         [Route("cow/{idThreeDigit}/{code:int}")]
         public ActionResult CustomerOrderWithoutAddress(int code, string idThreeDigit)
         {
 
             Order order = db.Orders.Include(c => c.City).Include(c => c.User).FirstOrDefault(c => c.Id == code);
-            if (order == null)
+            if (order == null || !CanViewInvoice(order))
             {
                 return HttpNotFound();
             }
@@ -536,6 +549,7 @@ namespace Parikatan.Web.Controllers
             return View(orderDetailViewModel);
         }
 
+        [Authorize(Roles = "SuperAdmin,UltraSuperAdmin")]
         public ActionResult ChangeAddress(long? id)
         {
             if (id == null)
@@ -561,6 +575,7 @@ namespace Parikatan.Web.Controllers
         }
 
 
+        [Authorize(Roles = "SuperAdmin,UltraSuperAdmin")]
         [HttpPost]
         [ValidateAntiForgeryToken]
 
@@ -599,6 +614,7 @@ namespace Parikatan.Web.Controllers
             return View(orderAddress);
         }
 
+        [Authorize(Roles = "SuperAdmin,UltraSuperAdmin")]
         public ActionResult ManualOrder()
         {
             ManualOrderViewModel result = new ManualOrderViewModel()
@@ -610,6 +626,7 @@ namespace Parikatan.Web.Controllers
 
             return View(result);
         }
+        [Authorize(Roles = "SuperAdmin,UltraSuperAdmin")]
         [HttpPost]
         public ActionResult ManualOrder(ManualOrderViewModel input)
         {

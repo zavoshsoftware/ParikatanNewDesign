@@ -41,7 +41,7 @@
     {
         @type = "Product",
         name = p.Title,
-        description = SiteFormat.PlainText(p.Summery, 300),
+        description = SiteFormat.PlainText(string.IsNullOrWhiteSpace(p.Summery) ? (p.Body ?? p.Title) : p.Summery, 300),
         brand = new { @type = "Brand", name = "پریکاتن" },
         image = gallery.Select(SiteFormat.Img).ToList(),
         offers = new
@@ -81,7 +81,7 @@
 @section head
 {
     <link href="@Helpers.SiteFormat.Asset("~/Assets/site/detail.css")" rel="stylesheet">
-    <script type="application/ld+json">@Html.Raw(Json.Encode(schema))</script>
+    <script type="application/ld+json">@Html.Raw(Helpers.SiteFormat.JsonLd(schema))</script>
 }
 
 <div class="wrap">

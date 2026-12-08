@@ -29,6 +29,16 @@ namespace Helpers
             return CanonicalBase + "/" + string.Join("/", segments);
         }
 
+        /// <summary>
+        /// Serializes schema.org data. C# drops the "@" of anonymous-object members named @type / @context,
+        /// so those two keys get it back here. (Quotes inside values are escaped, so text is never touched.)
+        /// </summary>
+        public static string JsonLd(object schema)
+        {
+            string json = new System.Web.Script.Serialization.JavaScriptSerializer().Serialize(schema);
+            return Regex.Replace(json, "\"(type|context)\":", "\"@$1\":");
+        }
+
         /// <summary>Web.config switch "OnlineSalesEnabled" (default true when missing).</summary>
         public static bool OnlineSalesEnabled
         {

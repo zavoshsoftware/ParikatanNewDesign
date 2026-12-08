@@ -14,7 +14,10 @@
         { "headline", blog.Title },
         { "description", SiteFormat.PlainText(blog.Summery, 300) },
         { "image", string.IsNullOrEmpty(blog.ImageUrl) ? new string[0] : new[] { SiteFormat.Img(blog.ImageUrl) } },
-        { "datePublished", blog.CreationDate.ToString("yyyy-MM-dd") },
+        // Gregorian on purpose: the request culture is Persian
+        { "datePublished", blog.CreationDate.ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) },
+        { "dateModified", (blog.LastModifiedDate ?? blog.CreationDate).ToString("yyyy-MM-dd", System.Globalization.CultureInfo.InvariantCulture) },
+        { "author", new { @type = "Organization", name = "پریکاتن" } },
         { "mainEntityOfPage", url },
         { "publisher", new { @type = "Organization", name = "پریکاتن" } }
     };
@@ -22,7 +25,7 @@
 @section head
 {
     <link href="@SiteFormat.Asset("~/Assets/site/blog.css")" rel="stylesheet">
-    <script type="application/ld+json">@Html.Raw(Json.Encode(schema))</script>
+    <script type="application/ld+json">@Html.Raw(Helpers.SiteFormat.JsonLd(schema))</script>
 }
 
 <div class="rprog" aria-hidden="true"><i id="rprog"></i></div>

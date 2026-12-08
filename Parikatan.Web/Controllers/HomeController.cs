@@ -147,7 +147,6 @@ namespace Parikatan.Web.Controllers
         [Route("how")]
         public ActionResult How()
         {
-            SendSms.SendCommonSmsV2("", "");
             return View();
         }
 
