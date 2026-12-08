@@ -398,16 +398,17 @@ footer p{font-size:13.5px;color:var(--text-2);line-height:2.1}
   .hcue{display:none}
 }
 @media (max-width:640px){
-  .hero{--hh:69px;--zk:.1;height:250vh}
-  .hstage{min-height:560px}
+  /* phones: no pinned scroll animation (it left a long blank stretch); the hero is one ordinary screen */
+  .hero{--hh:69px;--zk:.1;height:auto}
+  .hstage{position:relative;height:calc(100vh - var(--hh));height:calc(100svh - var(--hh));min-height:560px}
   .hcopy{grid-template-columns:1fr;gap:0;padding-top:22px}
   .hpill{font-size:11px;padding:5px 12px 5px 10px}
   .hhead h1{font-size:30px;margin-top:14px}
-  .hbody{padding-top:0;position:absolute;inset-inline:0;top:calc(100vh - 140px);padding-inline:20px;transform:translateY(calc(var(--t) * 40px))}
+  .hbody{padding-top:0;position:absolute;inset-inline:0;top:calc(100vh - var(--hh) - 70px);top:calc(max(100svh - var(--hh),560px) - 70px);padding-inline:20px;transform:none}
   .hbody .lead{display:none}
   .hbody .ctas{flex-direction:row;margin-top:0;width:100%;gap:10px}
-  .hbody .ctas .btn{flex:1;height:50px;padding:0 12px;font-size:14px}
-  .hhead{transform:translateY(calc(var(--t) * -40px))}
+  .hbody .ctas .btn{flex:1;height:50px;padding:0 8px;font-size:14px;white-space:nowrap}
+  .hhead{transform:none}
   .hprod{width:min(76vw,44vh);margin-left:calc(min(76vw,44vh) / -2);bottom:calc(var(--hh) + 11vh)}
   .hmark{font-size:19vw;bottom:calc(var(--hh) + 6vh)}
   .hchip{padding:6px 12px 6px 8px;gap:8px}

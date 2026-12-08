@@ -19,7 +19,7 @@
     }
     <meta name="robots" content="@(ViewBag.Robots ?? "index, follow")">
     <!-- Self-hosted Vazirmatn -->
-    <link href="~/Assets/site/fonts/fonts.css" rel="stylesheet">
+    <link href="@Helpers.SiteFormat.Asset("~/Assets/site/fonts/fonts.css")" rel="stylesheet">
     <link href="@Helpers.SiteFormat.Asset("~/Assets/site/site.css")" rel="stylesheet">
     @RenderSection("head", required: false)
     <!-- Google Tag Manager -->

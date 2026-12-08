@@ -63,9 +63,11 @@ window.PK = (() => {
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const ease = x => 1 - Math.pow(1 - x, 2.2);
     const inOut = x => x < .5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+    const phone = matchMedia('(max-width:640px)');   // static hero on phones (see site.css)
     let raf = 0;
     const paint = () => {
       raf = 0;
+      if (phone.matches) { hero.removeAttribute('style'); return; }
       const span = hero.offsetHeight - stage.offsetHeight;
       const pv = location.hash.match(/p=([\d.]+)/);   // #p=0.5 freezes progress (used for previews)
       const p = pv ? clamp(+pv[1]) : span > 0 ? clamp(-hero.getBoundingClientRect().top / span) : 0;

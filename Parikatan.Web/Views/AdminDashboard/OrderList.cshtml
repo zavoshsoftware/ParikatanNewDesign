@@ -241,8 +241,8 @@
 
 	  )
 </div>
-<script src="~/Scripts/AdminJS/PersianDatePicker.min.js"></script>
-<link href="~/Content/Admin/PersianDatePicker.min.css" rel="stylesheet" />
+<script src="@Helpers.SiteFormat.Asset("~/Scripts/AdminJS/PersianDatePicker.min.js")"></script>
+<link href="@Helpers.SiteFormat.Asset("~/Content/Admin/PersianDatePicker.min.css")" rel="stylesheet" />
 <script type="text/javascript">
 	$("#btnSubmit").click(function () {
 		var startDate = $("#startDate").val();

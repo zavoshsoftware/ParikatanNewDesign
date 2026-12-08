@@ -9,8 +9,8 @@
 	<title>@ViewBag.Title</title>
 
 
-	<link href="~/Content/admin/app.v2.css" rel="stylesheet" />
-	<script src="/Scripts/AdminJS/app.v2.js"></script>
+	<link href="@Helpers.SiteFormat.Asset("~/Content/admin/app.v2.css")" rel="stylesheet" />
+	<script src="@Helpers.SiteFormat.Asset("~/Scripts/AdminJS/app.v2.js")"></script>
 
 
 	<!--This bundle was moved by the Telerik VS Extensions for compatibility reasons-->
@@ -24,16 +24,16 @@
 	<script src="@Url.Content("~/Scripts/kendo/2017.3.913/jquery.min.js")"></script>
 	<script src="@Url.Content("~/Scripts/kendo/2017.3.913/jszip.min.js")"></script>
 	@*<script src="@Url.Content("~/Scripts/kendo/2016.2.504/kendo.all.min.js")"></script>*@
-	<script src="~/Scripts/kendo/2017.3.913/kendo.all.min.js"></script>
+	<script src="@Helpers.SiteFormat.Asset("~/Scripts/kendo/2017.3.913/kendo.all.min.js")"></script>
 
 
 	@RenderSection("styles", required: false)
 
 	<script src="@Url.Content("~/Scripts/kendo/2017.3.913/kendo.aspnetmvc.min.js")"></script>
 	@*<script src="@Url.Content("~/Scripts/kendo.modernizr.custom.js")"></script>*@
-	<link href="~/Content/admin/admin-font-awesome.css" rel="stylesheet" />
-	<link href="~/Content/admin/AdminStyle.css" rel="stylesheet" />
-	<link href="~/Content/Admin/style.css" rel="stylesheet" />
+	<link href="@Helpers.SiteFormat.Asset("~/Content/admin/admin-font-awesome.css")" rel="stylesheet" />
+	<link href="@Helpers.SiteFormat.Asset("~/Content/admin/AdminStyle.css")" rel="stylesheet" />
+	<link href="@Helpers.SiteFormat.Asset("~/Content/Admin/style.css")" rel="stylesheet" />
 	@RenderSection("head", required: false)
 	<style>.menu-footer {
 		       text-align: center;

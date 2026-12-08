@@ -23,7 +23,7 @@
                                        data-id="@p.Id" data-img="@img" data-title="@p.Title"
                                        data-tag="@(p.ProductCategory != null ? p.ProductCategory.Title : "")"
                                        data-price="@SiteFormat.Price(SiteFormat.FinalAmount(p))">
-                                        <div class="th"><img src="@img" alt=""></div>
+                                        <div class="th"><img src="@img" alt="" loading="lazy"></div>
                                         <div><b>@p.Title</b><span>@SiteFormat.PlainText(p.Summery, 60)</span></div>
                                         <svg class="i go"><use href="#arrow" /></svg>
                                     </a>
@@ -33,7 +33,7 @@
                             @if (first != null)
                             {
                                 <aside class="mega-feat" aria-live="polite">
-                                    <div class="ph"><img class="feat-img" src="@SiteFormat.Img(first.ImageUrl)" alt=""></div>
+                                    <div class="ph"><img class="feat-img" loading="lazy" src="@SiteFormat.Img(first.ImageUrl)" alt=""></div>
                                     <span class="tag feat-tag">@(first.ProductCategory != null ? first.ProductCategory.Title : "")</span>
                                     <h4 class="feat-title">@first.Title</h4>
                                     <div class="foot"><span class="fp feat-price">@SiteFormat.Price(SiteFormat.FinalAmount(first))</span><a class="btn sm" href="#" data-add="@first.Id" data-name="@first.Title">افزودن به سبد</a></div>
@@ -78,7 +78,7 @@
                             @foreach (var p in Model.Products)
                             {
                                 <a class="mp" href="/product-detail/@p.Id" data-close>
-                                    <div class="th"><img src="@SiteFormat.Img(p.ImageUrl)" alt=""></div>
+                                    <div class="th"><img src="@SiteFormat.Img(p.ImageUrl)" alt="" loading="lazy"></div>
                                     <div><b>@p.Title</b><span>@SiteFormat.PlainText(p.Summery, 60)</span></div>
                                     <svg class="i"><use href="#arrow" /></svg>
                                 </a>
